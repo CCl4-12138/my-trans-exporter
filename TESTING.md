@@ -32,3 +32,14 @@
 本次验证涵盖上述版本的本地集成服务器和开发客户端。
 未进行独立多人服务器连接、其他第三方整合包、独立安装发行 jar、全部罗盘配置组合及切换维度后的完整回归。
 这些场景不属于本次已通过结果的声明范围。
+
+## CI 启动脚本修复
+
+GitHub Actions 的 Ubuntu 构建曾在 Gradle 启动前报 `xargs is not available`。
+原因是历史 POSIX 启动脚本中，shell 内置命令 `command` 被误替换为 `com.example.command`，
+使 `command -v xargs` 和未设置 `JAVA_HOME` 时的 `command -v java` 检测失效。
+已恢复脚本中的原始命令，并修正 Windows 脚本中同样被误替换的注释和提示文本。
+
+修复后在 Windows Git Bash 下执行 `./gradlew build --no-daemon --console=plain` 成功，
+另在取消 `JAVA_HOME` 后执行 `./gradlew --version` 成功。POSIX 脚本保持 LF，Windows 脚本保持 CRLF。
+这验证了本地 POSIX 启动路径；GitHub 托管的 Ubuntu runner 尚需推送修复后重新运行验证。
