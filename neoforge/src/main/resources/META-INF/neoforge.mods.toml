@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="CC0-1.0"
+issueTrackerURL="https://github.com/CCl4-12138/my-trans-exporter/issues"
+[[mods]]
+modId="my_trans_exporter"
+version="${version}"
+displayName="My Translation Exporter"
+authors="CCl4-12138"
+displayTest="IGNORE_ALL_VERSION"
+description='''Export the names displayed by Nature's Compass and Explorer's Compass.'''
+[[dependencies.my_trans_exporter]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.80,)"
+ordering="NONE"
+side="CLIENT"
+[[dependencies.my_trans_exporter]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"

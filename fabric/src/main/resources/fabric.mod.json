@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "my_trans_exporter",
+  "version": "${version}",
+  "name": "My Translation Exporter",
+  "description": "Export the names displayed by Nature's Compass and Explorer's Compass.",
+  "authors": ["CCl4-12138"],
+  "contact": {"sources": "https://github.com/CCl4-12138/my-trans-exporter"},
+  "license": "CC0-1.0",
+  "icon": "assets/my_trans_exporter/icon.png",
+  "environment": "client",
+  "entrypoints": {"client": ["io.github.ccl4_12138.mytransexporter.fabric.FabricClient"]},
+  "depends": {"fabricloader": ">=0.16.9", "minecraft": "1.21.1", "java": ">=21", "fabric-api": "*"},
+  "suggests": {"naturescompass": "*", "explorerscompass": "*"}
+}
